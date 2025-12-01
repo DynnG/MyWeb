@@ -1,13 +1,145 @@
-body {
-  margin: 0;
-  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
-    'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue',
-    sans-serif;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
+/* Radiant black to pink background and glass UI styles */
+:root{
+	--glass-bg: rgba(255,255,255,0.06);
+	--glass-border: rgba(255,255,255,0.12);
+	--accent-pink: #ff2d95;
+	--accent-dark: #0b0b0d;
 }
 
-code {
-  font-family: source-code-pro, Menlo, Monaco, Consolas, 'Courier New',
-    monospace;
+html,body,#root{
+	height:100%;
+	margin:0;
+	padding:0;
+	overflow: hidden;
 }
+
+.app-bg{
+	/* diagonal radiant black -> pink */
+	background: radial-gradient(1200px 600px at 10% 10%, rgba(255,45,149,0.08) 0%, transparent 20%),
+				linear-gradient(135deg, #0b0b0d 10%, #120212 40%, #25001a 70%, #2b0030 100%);
+	background-size: cover;
+	background-attachment: fixed;
+	color: #fff;
+	height: 100vh;
+	width: 100vw;
+	overflow: hidden;
+
+	/* center children (wrapper) — equivalent to Tailwind flex + items-center + justify-center */
+	display: flex;
+	align-items: center;
+	justify-content: center;
+
+	/* small page padding similar to p-4 */
+	padding: 16px;
+
+}
+
+.glass-card{
+	background: var(--glass-bg);
+	border: 1px solid var(--glass-border);
+	backdrop-filter: blur(10px) saturate(120%);
+	-webkit-backdrop-filter: blur(10px) saturate(120%);
+	box-shadow: 0 6px 30px rgba(10,6,20,0.6);
+}
+
+.glass-input, .glass-select{
+	width:100%;
+	padding:0.6rem 0.75rem;
+	border-radius:0.75rem;
+	border:1px solid rgba(255,255,255,0.08);
+	background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+	color: #fff;
+	outline:none;
+	transition:box-shadow .18s ease, transform .06s ease, border-color .12s ease;
+}
+
+.glass-input::placeholder, .glass-select option[disabled]{
+	color: rgba(255,255,255,0.55);
+}
+
+.glass-input:focus, .glass-select:focus{
+	box-shadow: 0 6px 18px rgba(255,45,149,0.12);
+	border-color: rgba(255,45,149,0.6);
+	transform: translateY(-1px);
+}
+
+.btn-pink{
+	width:100%;
+	padding:0.7rem 0.9rem;
+	border-radius:0.75rem;
+	background: linear-gradient(90deg, #ff2d95 0%, #ff6fb0 100%);
+	border: none;
+	color: #0b0010;
+	font-weight:600;
+	cursor:pointer;
+	box-shadow: 0 8px 30px rgba(255,45,149,0.16);
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.25s ease;
+    z-index: 999;
+}
+
+.btn-pink:hover{
+	background-color: rgba(203, 213, 225, 0.8);
+}
+
+/* Centered fixed-size glass frame */
+.glass-frame{
+	width: 440px;
+	height: 440px;
+	padding: 24px;
+	box-sizing: border-box;
+	display: flex;
+	flex-direction: column;
+	justify-content: center;
+	gap: 12px;
+}
+
+/* Ensure form fields stretch inside the fixed frame */
+.glass-frame .glass-input,
+.glass-frame .glass-select,
+.glass-frame .btn-pink{
+	width: 100%;
+}
+
+.view-records-btn {
+  position: fixed;
+  bottom: 24px;
+  right: 24px;
+  background: linear-gradient(90deg, #ff2d95 0%, #ff6fb0 100%);
+  color: white;
+  padding: 14px 22px;
+  border: none;
+  border-radius: 12px;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.25s ease;
+  z-index: 999;
+}
+
+.view-records-btn:hover {
+  transform: translateY(-3px);
+  filter: brightness(1.1);
+}
+
+.back-btn {
+  position: absolute;
+  top: 16px;
+  left: 16px;
+  background-color: linear-gradient(90deg, #ff2d95 0%, #ff6fb0 100%); 
+  color: #1f2937; /* dark text */
+  border: none;
+  border-radius: 6px;
+  padding: 8px 12px;
+  cursor: pointer;
+  font-weight: bold;
+  transition: background-color 0.2s;
+}
+
+.back-btn:hover {
+  background-color: rgba(203, 213, 225, 0.8);
+}
+
+

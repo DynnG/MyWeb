@@ -1,25 +1,29 @@
-import logo from './logo.svg';
-import './App.css';
+import { BrowserRouter as Router, Routes, Route, Navigate, useNavigate } from "react-router-dom";
+import AttendanceForm from "./AttendanceForm";
+import AttendanceSheet from "./AttendanceSheet";
+import EditFormPage from "./EditFormPage";
 
 function App() {
   return (
-    <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
-    </div>
+    <Router>
+      <Routes>
+        <Route path="/" element={<AttendanceFormWrapper />} />
+        <Route path="/sheet" element={<AttendanceSheet />} />
+        <Route path="/edit/:id" element={<EditFormPage />} />
+      </Routes>
+    </Router>
   );
+}
+
+// Wrapper so we can use navigate()
+function AttendanceFormWrapper() {
+  const navigate = useNavigate();
+
+  const goToSheet = () => {
+    navigate("/sheet");
+  };
+
+  return <AttendanceForm onSubmitSuccess={goToSheet} />;
 }
 
 export default App;
